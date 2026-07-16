@@ -1,0 +1,23 @@
+<div class="app-shell" [class.sidebar-collapsed]="collapsed()">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">◆</span><strong>EMS</strong></div>
+    <a *ngFor="let item of menu" class="nav-item" [routerLink]="item.route" routerLinkActive="active">
+      <mat-icon>{{ item.icon }}</mat-icon><span>{{ item.label }}</span>
+    </a>
+    <a class="nav-item login-link" routerLink="/login"><mat-icon>logout</mat-icon><span>Login Page</span></a>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button mat-icon-button (click)="toggleSidebar()"><mat-icon>menu</mat-icon></button>
+        <div><h1>{{ title() }}</h1><p>Employee Management System</p></div>
+      </div>
+      <div class="top-actions">
+        <mat-form-field appearance="outline"><mat-icon matPrefix>search</mat-icon><input matInput placeholder="Search here..."></mat-form-field>
+        <button mat-icon-button><mat-icon>notifications_none</mat-icon></button>
+        <img class="avatar" src="https://i.pravatar.cc/80?img=12" alt="Admin">
+      </div>
+    </header>
+    <router-outlet />
+  </main>
+</div>
