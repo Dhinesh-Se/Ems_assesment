@@ -1,0 +1,10 @@
+<section class="dashboard-grid">
+  <mat-card class="stat-card" *ngFor="let stat of stats">
+    <div class="stat-icon" [ngClass]="stat.color"><mat-icon>{{ stat.icon }}</mat-icon></div>
+    <div><p>{{ stat.label }}</p><h2>{{ stat.value }}</h2><span>{{ stat.trend }} from last month</span></div>
+  </mat-card>
+</section>
+<section class="content-grid">
+  <mat-card class="chart-card"><h3>Employee Distribution</h3><div class="donut-wrap"><div class="donut"></div><ul><li *ngFor="let dep of departments"><span></span>{{ dep.name }} <b>{{ dep.value }}%</b></li></ul></div></mat-card>
+  <mat-card class="chart-card"><h3>Task Completion Trend</h3><svg viewBox="0 0 520 210" class="line-chart"><polyline class="gridline" points="20,40 500,40"/><polyline class="gridline" points="20,100 500,100"/><polyline class="gridline" points="20,160 500,160"/><polyline class="line green" points="20,150 100,100 180,118 260,70 340,90 420,50 500,32"/><polyline class="line orange" points="20,170 100,138 180,150 260,116 340,130 420,96 500,88"/></svg></mat-card>
+</section>

@@ -1,0 +1,19 @@
+.app-shell { min-height: 100vh; display: flex; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 250px; background: linear-gradient(180deg, #101a55, #070b2f); color: #fff; padding: 22px 14px; transition: .25s; z-index: 10; box-shadow: 0 12px 30px rgba(10,22,80,.25); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 22px; margin: 0 6px 28px; }
+.logo { background: #fff; color: #1428bf; border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; font-size: 16px; }
+.nav-item { width: 100%; color: #dbe3ff; border-radius: 12px; padding: 12px 14px; display: flex; gap: 14px; align-items: center; margin: 4px 0; transition: .2s; text-decoration: none; }
+.nav-item:hover, .nav-item.active { background: #2442dd; color: #fff; }
+.login-link { margin-top: 28px; border-top: 1px solid rgba(255,255,255,.12); }
+.main-content { margin-left: 250px; width: calc(100% - 250px); padding: 22px; transition: .25s; }
+.sidebar-collapsed .sidebar { width: 82px; }
+.sidebar-collapsed .brand strong, .sidebar-collapsed .nav-item span { display: none; }
+.sidebar-collapsed .nav-item { justify-content: center; }
+.sidebar-collapsed .main-content { margin-left: 82px; width: calc(100% - 82px); }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; background: #fff; padding: 16px 20px; border-radius: 18px; box-shadow: 0 8px 24px rgba(31,45,91,.08); margin-bottom: 20px; }
+h1 { font-size: 24px; margin: 0; font-weight: 800; }
+p { margin: 2px 0 0; color: #6f7890; }
+.top-actions { display: flex; align-items: center; gap: 12px; }
+.top-actions .mat-mdc-form-field { width: 260px; margin-bottom: -20px; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; }
+@media (max-width: 720px) { .sidebar { transform: translateX(-100%); } .sidebar-collapsed .sidebar { transform: translateX(0); width: 250px; } .sidebar-collapsed .brand strong, .sidebar-collapsed .nav-item span { display: inline; } .main-content, .sidebar-collapsed .main-content { margin-left: 0; width: 100%; padding: 14px; } .topbar { align-items: flex-start; flex-direction: column; } .top-actions, .top-actions .mat-mdc-form-field { width: 100%; } }
